@@ -1,0 +1,19 @@
+.mv-guide{--guide:#77d9dc;--guide-tint:#112b36;background:#0c202a;color:#dae9ed;border-bottom:1px solid #ffffff16}
+.mv-guide[data-theme=blue]{--guide:#91c6ff;--guide-tint:#142d46}
+.mv-guide[data-theme=green]{--guide:#96e6b5;--guide-tint:#173a2d}
+.mv-guide[data-theme=amber]{--guide:#f3c88d;--guide-tint:#3c2e20}
+.mv-guide[data-theme=violet]{--guide:#c6b8ff;--guide-tint:#2b2845}
+.mv-guide-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.mv-crumbs,.mv-guide-steps{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap;font-size:.76rem}
+.mv-crumbs a{color:#b5cbd1}.mv-crumbs strong{color:var(--guide);font-weight:650}
+.mv-guide-steps a{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;padding:7px 9px;border-radius:6px;white-space:nowrap;color:#c4d7db}
+.mv-guide-steps a small{font-size:.61rem;color:var(--guide)}
+.mv-guide-steps a[aria-current=location]{background:var(--guide-tint);border-color:var(--guide);color:#fff}
+.mv-guide-steps .mv-guide-contact{color:var(--guide);font-weight:700}
+.mv-guide a:focus-visible{outline:2px solid var(--guide);outline-offset:2px}
+.sv-site:has(.mv-guide[data-theme=violet]) :is(.sv-detail-hero,.sector-detail-hero,.sector-hub-hero){background:radial-gradient(ellipse at 82% 20%,#3b335c,#121a2e 64%,#0a1724)}
+.sv-site:has(.mv-guide[data-theme=green]) :is(.sv-detail-hero,.pf-detail-hero){background:radial-gradient(ellipse at 82% 20%,#23543e,#102a25 64%,#0a1d21)}
+.sv-site:has(.mv-guide[data-theme=amber]) :is(.pf-detail-hero,.sector-detail-hero){background:radial-gradient(ellipse at 82% 20%,#62452b,#30261e 65%,#171b21)}
+.sv-site:has(.mv-guide[data-theme=blue]) :is(.case-hero,.pf-hero,.sv-detail-hero,.sector-detail-hero){background:radial-gradient(ellipse at 82% 20%,#25486a,#14283e 65%,#081723)}
+@media(max-width:950px){.mv-guide-inner{align-items:flex-start;flex-direction:column}.mv-guide-steps{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}}
+@media(max-width:600px){.mv-guide-inner{padding-block:10px}.mv-guide-steps a{min-height:40px}.mv-crumbs{font-size:.7rem}}
