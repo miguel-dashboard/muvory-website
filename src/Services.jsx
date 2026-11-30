@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Brand from './Brand.jsx';
+import SectionGuide from './SectionGuide.jsx';
 import Icon from './Icon.jsx';
 import { services, getService } from './services-data.js';
 import ServiceVisual, { StudioPreview } from './ServiceVisual.jsx';
@@ -8,7 +9,7 @@ import './services-premium.css';
 
 export function ServiceHeader(){
   const [open,setOpen] = useState(false);
-  return <header className="sv-header">
+  return <><header className="sv-header">
     <div className="sv-shell sv-header-inner">
       <Brand href="/"/>
       <button type="button" className="sv-menu-toggle" aria-expanded={open} aria-controls="sv-main-nav" onClick={()=>setOpen(value=>!value)}><Icon name={open?'close':'menu'} size={21}/><span>Menú</span></button>
@@ -23,7 +24,7 @@ export function ServiceHeader(){
       </nav>
       <a className="sv-header-cta" href="/contacto">Hablemos <Icon name="arrowUp" size={16}/></a>
     </div>
-  </header>;
+  </header><SectionGuide/></>;
 }
 function ServiceCard({service}){
   return <article className="sv-showcase-row">
