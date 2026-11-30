@@ -8,23 +8,58 @@ const routes = [
   {slug:'plataformas',title:'Plataformas digitales',tag:'Web',icon:'globe',description:'Experiencias donde cada clic lleva más lejos.'},
 ];
 
-function NexusArtwork(){
-  const streams=Array.from({length:13},(_,i)=>{
-    const y=128+i*25;
-    return 'M 35 '+y+' C 165 '+(y-135+i*4)+' 225 '+(y+115)+' 320 '+(y+15)+' S 480 '+(y-145)+' 615 '+(y+4);
+function NexusArtwork() {
+  const particles = Array.from({ length: 74 }, (_, i) => {
+    const angle = i * 2.399963229728653;
+    const distance = Math.sqrt((i + 0.5) / 74);
+    return {
+      x: 330 + Math.cos(angle) * (74 + distance * 145),
+      y: 263 + Math.sin(angle) * (27 + distance * 106),
+      r: i % 9 === 0 ? 1.5 : 0.8,
+      opacity: 0.22 + ((i * 7) % 10) / 15
+    };
   });
-  return <svg className="cinema-nexus-svg cinema-flow-art" viewBox="0 0 650 620" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="mv-stream" x1="0" y1="0" x2="1" y2=".65"><stop stopColor="#4cb4cb" stopOpacity="0"/><stop offset=".24" stopColor="#4cb4cb" stopOpacity=".45"/><stop offset=".5" stopColor="#a0f2e7" stopOpacity=".85"/><stop offset=".78" stopColor="#45a9ca" stopOpacity=".5"/><stop offset="1" stopColor="#4cb4cb" stopOpacity="0"/></linearGradient>
-      <radialGradient id="mv-flow-glow"><stop stopColor="#227d89" stopOpacity=".24"/><stop offset="1" stopColor="#227d89" stopOpacity="0"/></radialGradient>
-    </defs>
-    <ellipse cx="325" cy="300" rx="290" ry="210" fill="url(#mv-flow-glow)"/>
-    <g className="cinema-flow-field" fill="none" stroke="url(#mv-stream)">
-      {streams.map((d,i)=><path key={i} d={d} strokeWidth={i%4===0?1.8:.8} opacity={.42+i%4*.14}/>)}
-      {streams.filter((_,i)=>i%3===0).map((d,i)=><path key={'signal'+i} className="cinema-flow-signal" d={d} stroke="#a9fff1" strokeWidth="2" strokeLinecap="round" strokeDasharray="10 380" style={{animationDelay:(i*-2.2)+'s'}}/>)}
-    </g>
-    {Array.from({length:28},(_,i)=><circle key={i} className="cinema-flow-particle" cx={85+(i*97)%495} cy={135+(i*53)%330} r={i%5===0?1.7:.8} fill="#a6e8ed" opacity=".55" style={{animationDelay:(i*-.37)+'s'}}/>)}
-  </svg>;
+  return (
+      <svg viewBox="0 0 660 540" className="cinema-nexus-svg cinema-original-orb" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="orb-core" cx="33%" cy="25%" r="75%">
+            <stop offset="0%" stopColor="#A4FFFF" stopOpacity=".46" />
+            <stop offset="21%" stopColor="#2B91A0" stopOpacity=".46" />
+            <stop offset="50%" stopColor="#0B394C" stopOpacity=".72" />
+            <stop offset="81%" stopColor="#011721" stopOpacity=".95" />
+            <stop offset="100%" stopColor="#65DFDA" stopOpacity=".58" />
+          </radialGradient>
+          <radialGradient id="orb-halo">
+            <stop offset="0%" stopColor="#2CE2DD" stopOpacity=".38" />
+            <stop offset="100%" stopColor="#2CE2DD" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="orb-wave" x1="45" y1="255" x2="610" y2="255" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#52DADE" stopOpacity="0"/>
+            <stop offset="32%" stopColor="#67E7E7" stopOpacity=".48"/>
+            <stop offset="58%" stopColor="#D4FFFF" stopOpacity=".96"/>
+            <stop offset="86%" stopColor="#65DBE6" stopOpacity=".64"/>
+            <stop offset="100%" stopColor="#55D5DF" stopOpacity="0"/>
+          </linearGradient>
+          <filter id="orb-soft-glow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="12"/>
+          </filter>
+        </defs>
+        <ellipse cx="350" cy="288" rx="246" ry="205" fill="url(#orb-halo)"/>
+        <ellipse cx="346" cy="458" rx="176" ry="12" fill="#48C7CD" opacity=".20" filter="url(#orb-soft-glow)"/>
+        <circle cx="348" cy="252" r="174" fill="url(#orb-core)" stroke="#8DEBEA" strokeOpacity=".41" strokeWidth="1.4"/>
+        <ellipse cx="342" cy="254" rx="175" ry="173" stroke="#A9F0EE" strokeOpacity=".30" strokeWidth="1" fill="none"/>
+        <g className="orb-svg-meridian"><ellipse cx="348" cy="252" rx="88" ry="174" stroke="#9FE5E3" strokeOpacity=".22" fill="none" transform="rotate(24 348 252)"/></g>
+        <g className="orb-svg-latitude"><ellipse cx="348" cy="252" rx="162" ry="55" stroke="#9FE5E3" strokeOpacity=".22" fill="none" transform="rotate(-19 348 252)"/></g>
+        <path d="M55 292 C168 378 219 182 311 268 S468 311 606 181" stroke="url(#orb-wave)" strokeWidth="26" strokeOpacity=".20" strokeLinecap="round" fill="none" filter="url(#orb-soft-glow)"/>
+        <path d="M55 292 C168 378 219 182 311 268 S468 311 606 181" stroke="url(#orb-wave)" strokeWidth="3" strokeLinecap="round" fill="none"/>
+        <path d="M58 333 C204 389 217 185 345 258 S494 303 629 228" stroke="#8BF2EF" strokeOpacity=".50" strokeWidth="1.25" fill="none"/>
+        <path d="M97 365 C252 374 247 189 358 269 S504 326 611 244" stroke="#66CBD7" strokeOpacity=".34" strokeWidth="1" fill="none"/>
+        <g className="orb-svg-outer-ring"><ellipse cx="346" cy="275" rx="267" ry="100" transform="rotate(-22 346 275)" stroke="#89E8EA" strokeOpacity=".42" strokeWidth="1.8" fill="none" strokeDasharray="600 850"/></g>
+        <g className="orb-svg-inner-ring"><ellipse cx="346" cy="275" rx="266" ry="98" transform="rotate(-22 346 275)" stroke="#86E8E6" strokeOpacity=".12" fill="none"/></g>
+        {particles.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r={p.r} fill="#A5FFFF" opacity={p.opacity}/>)}
+        <circle cx="348" cy="252" r="176" stroke="#B6FCF7" strokeOpacity=".13" strokeWidth="5" fill="none" filter="url(#orb-soft-glow)"/>
+      </svg>
+  );
 }
 
 export default function CinematicHero(){
@@ -35,7 +70,7 @@ export default function CinematicHero(){
   const trackDepth=event=>{if(paused||event.pointerType!=='mouse'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rect=event.currentTarget.getBoundingClientRect();event.currentTarget.style.setProperty('--nexus-x',((event.clientY-rect.top)/rect.height-.5)*-8+'deg');event.currentTarget.style.setProperty('--nexus-y',((event.clientX-rect.left)/rect.width-.5)*10+'deg');};
   return <div className={'cinema-visual'+(paused?' cinema-motion-paused':'')} aria-label="Explora las áreas de MUVORY">
     <div ref={frameRef} className="cinema-visual-frame" onPointerMove={trackDepth} onPointerLeave={resetDepth}>
-      <span className="cinema-visual-label" aria-hidden="true"><span/> MUVORY / CONNECTED SYSTEMS</span>
+      <span className="cinema-visual-label" aria-hidden="true"><span/> MUVORY / NEXUS</span>
       <div className="cinema-depth-layer"><NexusArtwork/></div>
       <div className="cinema-floating-links" aria-label="Explorar servicios">
         {routes.map((item,index)=><a
