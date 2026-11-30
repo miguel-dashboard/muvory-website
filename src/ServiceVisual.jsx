@@ -13,7 +13,7 @@ export function StudioPreview(){
   return <div className="sv-studio" aria-label="Explorar ejemplos de soluciones MUVORY">
     <div className="sv-studio-head">
       <div><span className="sv-studio-led"/><span>MUVORY / STUDIO</span></div>
-      <span>VISTA ILUSTRATIVA</span>
+      <span>EXPLORAR SOLUCIÓN</span>
     </div>
     <div className="sv-studio-tabs" role="group" aria-label="Tipo de solución">
       {modes.map((item,index)=><button key={item.title} type="button" aria-pressed={mode===index} onClick={()=>setMode(index)}>
@@ -64,7 +64,7 @@ export default function ServiceVisual({service}){
     {name==='datos' && <div className="sv-mini-analytics">
       <div className="sv-mini-analytics-head"><span>Panel de indicadores</span><Icon name="chart" size={20}/></div>
       <div className="sv-mini-bars">{[31,48,40,63,54,77,67,90].map((value,i)=><span key={i} style={{height:value+'%'}}/>)}</div>
-      <div className="sv-mini-bottom"><span>01 / Periodo</span><span>Datos ilustrativos</span></div>
+      <div className="sv-mini-bottom"><span>01 / Periodo</span><span>Datos de ejemplo</span></div>
     </div>}
     {name==='plataformas' && <div className="sv-mini-site">
       <div className="sv-mini-site-top"><span>● ● ●</span><span>Tu plataforma</span></div>
