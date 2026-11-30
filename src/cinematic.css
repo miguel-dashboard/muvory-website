@@ -193,13 +193,13 @@
 .cinema-motion-paused .cinema-depth-layer{transform:none;transition:none}
 @media(prefers-reduced-motion:reduce){.cinema-depth-layer{transform:none;transition:none}}
 
-/* Connected streams: open curves, no circular core or pupil. */
-.cinema-flow-art{width:110%;filter:drop-shadow(0 0 12px #64d6d329)}
-.cinema-flow-field{transform-origin:50% 50%;animation:mv-flow-sway 8s ease-in-out infinite alternate}
-.cinema-flow-signal{animation:mv-flow-run 5s linear infinite}
-.cinema-flow-particle{animation:mv-flow-pulse 3.4s ease-in-out infinite alternate}
-@keyframes mv-flow-run{to{stroke-dashoffset:-780}}
-@keyframes mv-flow-sway{from{transform:translateY(-13px) skewY(-3deg)}to{transform:translateY(13px) skewY(3deg)}}
-@keyframes mv-flow-pulse{from{opacity:.12;transform:translateY(-3px)}to{opacity:.8;transform:translateY(4px)}}
-.cinema-motion-paused .cinema-flow-art *{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.cinema-flow-art *{animation:none!important}}
+
+/* Original translucent sphere: fine moving meridians and flowing signals, no central pupil. */
+.cinema-original-orb{width:106%;max-height:100%;filter:drop-shadow(0 12px 25px #42c9d126)}
+.cinema-original-orb .orb-svg-meridian,.cinema-original-orb .orb-svg-latitude,.cinema-original-orb .orb-svg-outer-ring,.cinema-original-orb .orb-svg-inner-ring{transform-box:view-box;transform-origin:348px 252px}
+.cinema-original-orb .orb-svg-meridian{animation:orbital-turn 23s linear infinite}
+.cinema-original-orb .orb-svg-latitude{animation:orbital-turn-reverse 32s linear infinite}
+.cinema-original-orb .orb-svg-outer-ring{animation:orbital-turn 19s linear infinite}
+.cinema-original-orb .orb-svg-inner-ring{animation:orbital-turn-reverse 28s linear infinite}
+.cinema-motion-paused .cinema-original-orb *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.cinema-original-orb *{animation:none!important}}
