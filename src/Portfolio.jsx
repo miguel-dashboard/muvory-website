@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
 import { ProductPreview, ProductLab } from './ProductLab.jsx';
 import ProductFilm from './ProductFilm.jsx';
+import {JourneyNext} from './SectionGuide.jsx';
 import { ServiceHeader, ServiceFooter } from './Services.jsx';
 import ControlTowerCase from './ControlTowerCase.jsx';
 import './portfolio.css';
@@ -173,12 +174,12 @@ function ProjectDetail({project}){
          <div className="pf-detail-actions"><a href="#demostracion" onClick={()=>setMode('lab')}>Probar sistema <Icon name="arrow" size={17}/></a><a href="#film" onClick={()=>setMode('tour')}>Ver recorrido <Icon name="arrow" size={17}/></a><a href="/contacto">Hablemos de tu proyecto <Icon name="arrow" size={17}/></a></div>
        </div><div className="pf-detail-art"><ProductPreview type={project.type}/></div></div>
      </div></section>
-     <section className="pf-detail-story"><div className="sv-shell pf-story-grid">
+     <section className="pf-detail-story" id="historia"><div className="sv-shell pf-story-grid">
        <div><span>EL PROBLEMA</span><h2>{project.problem}</h2></div>
-       <div><span>NUESTRA RESPUESTA</span><p>{project.solution}</p><p>{project.detail}</p></div>
+       <div><span>NUESTRA RESPUESTA</span><p>{project.solution}</p><p>{project.detail}</p></div><JourneyNext href="#demostracion" label="Experimenta con el sistema" backHref="#pf-main" backLabel="Volver al proyecto"/>
      </div></section>
      <section className="pf-detail-flow" id="demostracion"><div className="sv-shell">
-       <div className="pf-flow-head"><span>CONOCE EL RECORRIDO</span><h2>Descubre cómo funciona <em>la idea.</em></h2><p>Explora el flujo de trabajo, sus controles y las decisiones que facilita.</p></div>
+       <div className="pf-flow-head"><span>CONOCE EL RECORRIDO</span><h2>Descubre cómo funciona <em>la solución.</em></h2><p>Explora el flujo de trabajo, sus controles y las decisiones que facilita.</p></div>
        {portfolioVideos[project.type] && <ProjectMedia project={project}/>}
        <div className="pf-demo-mode" role="group" aria-label="Modo de demostración"><button type="button" aria-pressed={mode==='lab'} onClick={()=>setMode('lab')}>Probar sistema</button><button type="button" aria-pressed={mode==='tour'} onClick={()=>setMode('tour')}>Recorrido animado</button></div>
        <div id="film" className="mf-project-section">{mode==='tour'&&<ProductFilm type={project.type} onTry={()=>{setMode('lab');document.getElementById('demostracion')?.scrollIntoView();}}/>}</div>
@@ -188,7 +189,9 @@ function ProjectDetail({project}){
            {project.type==='recruit'&&<a href="/casos/control-tower#recorrido">Ver también Control Tower <Icon name="arrow" size={17}/></a>}
          </div>
        </div>}
+       <JourneyNext href="#otros-proyectos" label="Descubre más proyectos" backHref="#historia" backLabel="El desafío"/>
      </div></section>
+     <section className="pf-related" id="otros-proyectos"><div className="sv-shell"><div className="pf-related-head"><span>CONTINÚA EXPLORANDO</span><h2>Más formas de transformar tu negocio.</h2><a href="/portafolio">Todos los proyectos <Icon name="arrow" size={17}/></a></div><div className="pf-project-grid">{projects.filter(item=>item.slug!==project.slug).map(item=><ProjectCard key={item.slug} project={item}/>)}</div></div></section>
      <section className="pf-end-cta"><div className="sv-shell"><div><span>DESARROLLOS A MEDIDA</span><h2>Podemos estudiar tu proceso y construir una herramienta propia.</h2></div><a href="/contacto">Solicitar conversación <Icon name="arrow" size={17}/></a></div></section>
    </main><ServiceFooter/>
  </div>;
