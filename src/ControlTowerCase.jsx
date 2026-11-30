@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
 import { ControlLab } from './ProductLab.jsx';
 import ProductFilm from './ProductFilm.jsx';
+import {JourneyNext} from './SectionGuide.jsx';
 import { ServiceHeader, ServiceFooter } from './Services.jsx';
 import './case-study.css';
 
@@ -170,7 +171,7 @@ export default function ControlTowerCase({video=null}){
       </section>
       {video && <section className="case-presentation"><div className="sv-shell"><h2>Video del proyecto</h2><video controls playsInline preload="metadata" style={{width:'100%',maxWidth:1000}} aria-label="Video de MR&B Control Tower"><source src={video} type="video/mp4"/></video></div></section>}
       <section className="case-presentation mf-project-section" id="film"><div className="sv-shell"><div className="case-presentation-head"><div><span>PRODUCT STORIES</span><h2>Del problema a la decisión.</h2></div><p>Un recorrido de 24 segundos por la interfaz de demostración, con controles de reproducción.</p></div><ProductFilm type="control" onTry={()=>document.getElementById('demo-control')?.scrollIntoView()}/></div></section>
-      <section className="case-presentation case-live-demo" id="demo-control"><div className="sv-shell"><div className="case-presentation-head"><div><span>LABORATORIO INTERACTIVO</span><h2>Prueba la torre de control.</h2></div><p>Filtra entregas, selecciona una incidencia e identifica su origen. Simula su resolución y observa cómo cambian los indicadores.</p></div><ControlLab/></div></section>
+      <section className="case-presentation case-live-demo" id="demo-control"><div className="sv-shell"><div className="case-presentation-head"><div><span>LABORATORIO INTERACTIVO</span><h2>Prueba la torre de control.</h2></div><p>Filtra entregas, selecciona una incidencia e identifica su origen. Simula su resolución y observa cómo cambian los indicadores.</p></div><ControlLab/><JourneyNext href="#recorrido" label="Conoce la historia del sistema" backHref="#film" backLabel="Ver recorrido"/></div></section>
       <section className="case-presentation" id="recorrido" aria-label="Presentación interactiva de MR&B Control Tower">
         <div className="sv-shell">
           <div className="case-presentation-head">
@@ -200,6 +201,7 @@ export default function ControlTowerCase({video=null}){
           </div>
         </div>
       </section>
+      <section className="pf-related"><div className="sv-shell"><div className="pf-related-head"><span>CONTINÚA EXPLORANDO</span><h2>Conoce el resto de nuestro trabajo.</h2></div><div className="mv-related-links"><a href="/portafolio/recruit"><small>CAPTACIÓN DIGITAL</small><strong>MR&B Recruit</strong><Icon name="arrow" size={22}/></a><a href="/portafolio/ventas"><small>GESTIÓN COMERCIAL</small><strong>Sistema de ventas y notas</strong><Icon name="arrow" size={22}/></a></div></div></section>
       <section className="case-end">
         <div className="sv-shell case-end-layout"><div><span>TECNOLOGÍA CON CONOCIMIENTO REAL</span><h2>¿Tu operación tiene dificultades similares?</h2><p>Podemos analizar el proceso, identificar las fricciones y diseñar un sistema adecuado a tu organización. Desarrollamos herramientas adaptadas a los desafíos de cada operación.</p></div>
           <a href="/contacto">Conversemos sobre tu operación <Icon name="arrow" size={17}/></a>
