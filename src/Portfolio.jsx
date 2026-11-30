@@ -135,7 +135,7 @@ function ProjectCard({project}){
 }
 
 export function PortfolioTeaser(){
-  return <section className="home-projects" id="portafolio"><div className="container"><div className="home-section-head"><div><p className="section-kicker">PORTAFOLIO</p><h2>Del problema real <em>a la solución digital.</em></h2></div><a href="/portafolio">Ver todos los proyectos <Icon name="arrow" size={17}/></a></div><div className="pf-project-grid">{projects.map(project=><ProjectCard key={project.slug} project={project}/>)}</div></div></section>;
+  return <section className="home-projects" id="portafolio"><div className="container"><div className="home-section-head"><div><p className="section-kicker">PORTAFOLIO</p><h2>Del problema real <em>a la solución digital.</em></h2></div><a href="/portafolio">Ver todos los proyectos <Icon name="arrow" size={17}/></a></div><div className="pf-project-grid">{projects.map(project=><ProjectCard key={project.slug} project={project}/>)}</div><p className="home-project-note">Vistas de demostración · datos de ejemplo.</p></div></section>;
 }
 
 function PortfolioHome(){
