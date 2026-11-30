@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Brand from './Brand.jsx';
-import SectionGuide from './SectionGuide.jsx';
+import SectionGuide, {JourneyNext} from './SectionGuide.jsx';
 import Icon from './Icon.jsx';
 import { services, getService } from './services-data.js';
 import ServiceVisual, { StudioPreview } from './ServiceVisual.jsx';
@@ -107,18 +107,18 @@ function ServiceDetail({service}){
           <div className="sv-detail-art"><ServiceVisual service={service}/></div>
         </div>
       </div></section>
-      <section className="sv-detail-context"><div className="sv-shell sv-context-grid">
+      <section className="sv-detail-context" id="enfoque"><div className="sv-shell sv-context-grid">
         <div><span className="sv-kicker">EL PUNTO DE PARTIDA</span><h2>Entender antes de construir.</h2><p>{service.problem}</p></div>
-        <div><span className="sv-kicker">NUESTRO ENFOQUE</span><h2>Una solución con dirección.</h2><p>{service.approach}</p></div>
+        <div><span className="sv-kicker">NUESTRO ENFOQUE</span><h2>Una solución con dirección.</h2><p>{service.approach}</p></div><JourneyNext href="#laboratorio" label="Descubre cómo funciona" backHref="#sv-content" backLabel="Volver a la solución"/>
       </div></section>
       <section id="laboratorio" className="sv-lab"><div className="sv-shell">
         <div className="sv-section-heading"><div><span className="sv-kicker">RECORRIDO INTERACTIVO</span><h2>Explora <em>cómo podría funcionar.</em></h2></div><p>Selecciona cada etapa para descubrir cómo diseñamos una solución.</p></div>
         <div className="sv-lab-grid"><div className="sv-lab-description"><h3>{service.name}</h3><p>De la idea a la implementación: descubre el tipo de decisiones que podríamos tomar para construir tu solución.</p>
           <div className="sv-feature-list">{service.features.map((feature,index)=><div key={feature}><span>0{index+1}</span><strong>{feature}</strong><Icon name="check" size={18}/></div>)}</div>
           <a className="sv-secondary" href={'/experience#'+service.demo}>Explorar MUVORY Experience <Icon name="arrow" size={17}/></a>
-        </div><InteractivePreview service={service}/></div>
+        </div><InteractivePreview service={service}/></div><JourneyNext href="#siguiente" label="Explora otras soluciones" backHref="#enfoque" backLabel="Nuestro enfoque"/>
       </div></section>
-      <section className="sv-next-services"><div className="sv-shell"><span className="sv-kicker">CONTINÚA EXPLORANDO</span><h2>Otras posibilidades para tu proyecto.</h2><div>{services.filter(item=>item.slug!==service.slug).slice(0,3).map(item=><a href={'/servicios/'+item.slug} key={item.slug}><Icon name={item.icon} size={20}/><span>{item.name}</span><Icon name="arrowUp" size={16}/></a>)}</div></div></section>
+      <section className="sv-next-services" id="siguiente"><div className="sv-shell"><span className="sv-kicker">CONTINÚA EXPLORANDO</span><h2>Otras posibilidades para tu proyecto.</h2><div>{services.filter(item=>item.slug!==service.slug).slice(0,3).map(item=><a href={'/servicios/'+item.slug} key={item.slug}><Icon name={item.icon} size={20}/><span>{item.name}</span><Icon name="arrowUp" size={16}/></a>)}</div></div></section>
       <section className="sv-final-cta"><div className="sv-shell"><span className="sv-kicker">DESARROLLO A MEDIDA</span><h2>Conversemos sobre lo que necesitas resolver.</h2><p>Cuéntanos qué necesitas. Revisaremos el contexto, el alcance y una posible ruta de trabajo.</p><a className="sv-primary" href="/contacto">Conversar con MUVORY <Icon name="arrow" size={17}/></a></div></section>
     </main>
     <ServiceFooter/>
