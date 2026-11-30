@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
+import {JourneyNext} from './SectionGuide.jsx';
 import { ServiceHeader, ServiceFooter } from './Services.jsx';
 import { sectors, getSector } from './sectors-data.js';
 import './sectors.css';
@@ -99,7 +100,7 @@ function SectorOffer({sector}){
       <div className="sector-offer-bottom">
         <div><span>PRIMERA IMPLEMENTACIÓN POSIBLE</span><p>{offer.pilot}</p></div>
         <div><span>INDICADORES A OBSERVAR</span><p>{offer.measure}</p></div>
-        <a href="/#contacto">Solicitar una propuesta <Icon name="arrow" size={18}/></a>
+        <a href="/contacto">Solicitar una propuesta <Icon name="arrow" size={18}/></a>
       </div>
     </div>
   </section>;
@@ -120,7 +121,7 @@ function SectorDetail({sector}){
               <p>{sector.summary}</p>
               <div className="sector-detail-actions">
                 <a className="sector-button-main" href="#propuesta">Ver propuesta de solución <Icon name="arrow" size={17}/></a>
-                <a className="sector-button-alt" href="/#contacto">Conversemos <Icon name="arrowUp" size={16}/></a>
+                <a className="sector-button-alt" href="/contacto">Conversemos <Icon name="arrowUp" size={16}/></a>
               </div>
             </div>
             <SectorPhoto sector={sector}/>
@@ -136,16 +137,17 @@ function SectorDetail({sector}){
         </div></div>
       </div></section>
       <SectorOffer sector={sector}/>
+      <div className="sv-shell"><JourneyNext href="#sector-lab" label="Explora el flujo de trabajo" backHref="#situaciones" backLabel="Volver al desafío"/></div>
       {sector.slug==='comercio'&&<section className="sector-proof sector-proof-commerce"><div className="sv-shell sector-proof-layout"><div>
-        <span>DESARROLLO COMERCIAL · MATERIAL EN REVISIÓN</span>
+        <span>PROYECTO DE GESTIÓN COMERCIAL</span>
         <h2>Notas de venta: <em>ordenar el proceso comercial.</em></h2>
         <p>Explora un proyecto de gestión comercial orientado al registro y seguimiento de notas de venta.</p>
         <a href="/portafolio/ventas">Conocer el proyecto <Icon name="arrow" size={18}/></a>
-        </div><div className="sector-proof-visual" aria-hidden="true"><div><span>GESTIÓN / NOTAS DE VENTA</span><strong>Una venta con seguimiento.</strong><p>Registro · Revisión · Consulta</p><div className="sector-proof-signals"><span>Notas de venta</span><span>Proceso comercial</span><span>Material por incorporar</span></div>
+        </div><div className="sector-proof-visual" aria-hidden="true"><div><span>GESTIÓN / NOTAS DE VENTA</span><strong>Una venta con seguimiento.</strong><p>Registro · Revisión · Consulta</p><div className="sector-proof-signals"><span>Notas de venta</span><span>Proceso comercial</span><span>Seguimiento comercial</span></div>
         <small>VISTA CONCEPTUAL</small></div></div>
       </div></section>}
       {sector.slug==='logistica' && <section className="sector-proof"><div className="sv-shell sector-proof-layout">
-        <div><span>PROYECTO PROPIO VERIFICABLE</span>
+        <div><span>PROYECTO PROPIO</span>
           <h2>MR&B Control Tower: <em>la experiencia hecha software.</em></h2>
           <p>El MVP desarrollado para MR&B permite organizar entregas, conductores, vehículos e incidencias, con seguimiento del origen de los problemas. Puedes conocer cómo se pensó y qué incluye sin acceder a datos internos.</p>
           <a href="/casos/control-tower">Ver presentación del proyecto <Icon name="arrow" size={18}/></a>
@@ -159,7 +161,7 @@ function SectorDetail({sector}){
         <div className="sector-lab-copy"><span className="sector-section-tag">CÓMO FUNCIONARÍA</span><h2>Prueba una <em>situación realista.</em></h2><p>Recorre una situación común del sector, cambia de etapa y revisa el flujo de trabajo.</p>
           <ul>{sector.solutions.map(text=><li key={text}><Icon name="arrow" size={16}/>{text}</li>)}</ul>
         </div><SectorDemo sector={sector}/></div></section>
-      <section className="sector-end"><div className="sv-shell"><span className="sector-section-tag">DIAGNÓSTICO Y DESARROLLO A MEDIDA</span><h2>Tu operación es única. <br/>La solución también debe serlo.</h2><p>{sector.disclaimer} Diseñamos cada proyecto a partir de un diagnóstico y un alcance acordado.</p><div className="sector-end-buttons"><a href="/#contacto">Cuéntanos tu necesidad <Icon name="arrow" size={17}/></a><a href="/sectores">Ver otros sectores</a></div></div></section>
+      <section className="sector-end"><div className="sv-shell"><span className="sector-section-tag">DIAGNÓSTICO Y DESARROLLO A MEDIDA</span><h2>Tu operación es única. <br/>La solución también debe serlo.</h2><p>{sector.disclaimer} Diseñamos cada proyecto a partir de un diagnóstico y un alcance acordado.</p><div className="sector-end-buttons"><a href="/contacto">Cuéntanos tu necesidad <Icon name="arrow" size={17}/></a><a href="/sectores">Ver otros sectores</a></div></div></section>
     </main><ServiceFooter/>
   </div>;
 }
