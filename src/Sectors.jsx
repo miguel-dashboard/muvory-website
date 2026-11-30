@@ -36,7 +36,7 @@ function SectorDemo({sector}){
   return <div className="sector-demo">
     <div className="sector-demo-top"><span>MUVORY / SISTEMA CONCEPTUAL</span><span className="sector-demo-badge">DEMO · SIN DATOS REALES</span></div>
     <div className="sector-demo-inside">
-      <p className="sector-demo-small">EJEMPLO DE GESTIÓN</p>
+      <p className="sector-demo-small">FLUJO DE GESTIÓN</p>
       <h3>{sector.demoTitle}</h3>
       <div className="sector-demo-steps">
         {sector.demoItems.map((item,index)=><button type="button" key={item} aria-pressed={index===active} onClick={()=>{setActive(index);setResolved(false)}}>
@@ -49,7 +49,7 @@ function SectorDemo({sector}){
         <p>{resolved?'El registro de ejemplo cambió de estado. En un sistema real habría responsables, historial y permisos configurados.':'Selecciona una etapa y simula su revisión. El recorrido muestra una posibilidad de software, no una operación conectada.'}</p>
         <button type="button" onClick={()=>setResolved(v=>!v)}>{resolved?'Marcar pendiente':'Marcar revisado'} <Icon name="check" size={16}/></button>
       </div>
-      <p className="sector-demo-note">Interacción local con información ficticia. No guarda datos ni sustituye procesos profesionales.</p>
+      <p className="sector-demo-note">Demostración · datos de ejemplo</p>
     </div>
   </div>;
 }
@@ -139,10 +139,10 @@ function SectorDetail({sector}){
       {sector.slug==='comercio'&&<section className="sector-proof sector-proof-commerce"><div className="sv-shell sector-proof-layout"><div>
         <span>DESARROLLO COMERCIAL · MATERIAL EN REVISIÓN</span>
         <h2>Notas de venta: <em>ordenar el proceso comercial.</em></h2>
-        <p>Estamos preparando una presentación del sistema desarrollado para un negocio del rubro de las paltas. El recorrido actual es ilustrativo; incorporaremos su video real cuando esté revisado y autorizado.</p>
+        <p>Explora un proyecto de gestión comercial orientado al registro y seguimiento de notas de venta.</p>
         <a href="/portafolio/ventas">Conocer el proyecto <Icon name="arrow" size={18}/></a>
         </div><div className="sector-proof-visual" aria-hidden="true"><div><span>GESTIÓN / NOTAS DE VENTA</span><strong>Una venta con seguimiento.</strong><p>Registro · Revisión · Consulta</p><div className="sector-proof-signals"><span>Notas de venta</span><span>Proceso comercial</span><span>Material por incorporar</span></div>
-        <small>ILUSTRACIÓN CONCEPTUAL · SIN DATOS DE CLIENTES</small></div></div>
+        <small>VISTA CONCEPTUAL</small></div></div>
       </div></section>}
       {sector.slug==='logistica' && <section className="sector-proof"><div className="sv-shell sector-proof-layout">
         <div><span>PROYECTO PROPIO VERIFICABLE</span>
@@ -152,11 +152,11 @@ function SectorDetail({sector}){
         </div>
         <div className="sector-proof-visual" aria-hidden="true"><div><span>MR&B / CONTROL TOWER</span><strong>Una operación más visible.</strong>
           <p>Entregas · Choferes · Vehículos</p><div className="sector-proof-signals"><span>Demoras en bodega</span><span>Incidencias</span><span>Prioridades</span></div>
-          <small>DIAGRAMA ILUSTRATIVO · BASADO EN EL REPOSITORIO</small></div></div>
+          <small>ARQUITECTURA DE LA SOLUCIÓN</small></div></div>
       </div></section>}
 
       <section className="sector-lab" id="sector-lab"><div className="sv-shell sector-lab-layout">
-        <div className="sector-lab-copy"><span className="sector-section-tag">CÓMO FUNCIONARÍA</span><h2>Prueba una <em>situación realista.</em></h2><p>Esta demostración recorre una situación común del sector. Puedes cambiar de etapa y marcarla como revisada. No representa un software vendido ni un cliente real.</p>
+        <div className="sector-lab-copy"><span className="sector-section-tag">CÓMO FUNCIONARÍA</span><h2>Prueba una <em>situación realista.</em></h2><p>Recorre una situación común del sector, cambia de etapa y revisa el flujo de trabajo.</p>
           <ul>{sector.solutions.map(text=><li key={text}><Icon name="arrow" size={16}/>{text}</li>)}</ul>
         </div><SectorDemo sector={sector}/></div></section>
       <section className="sector-end"><div className="sv-shell"><span className="sector-section-tag">DIAGNÓSTICO Y DESARROLLO A MEDIDA</span><h2>Tu operación es única. <br/>La solución también debe serlo.</h2><p>{sector.disclaimer} Diseñamos cada proyecto a partir de un diagnóstico y un alcance acordado.</p><div className="sector-end-buttons"><a href="/#contacto">Cuéntanos tu necesidad <Icon name="arrow" size={17}/></a><a href="/sectores">Ver otros sectores</a></div></div></section>
