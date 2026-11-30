@@ -56,17 +56,17 @@ function DashboardMock(){
     <div className="case-mock-main">
       <div className="case-mock-top"><div><small>MR&B CONTROL TOWER</small><strong>Resumen operativo</strong></div><span className="case-mock-status">MVP · DEMOSTRACIÓN</span></div>
       <div className="case-mock-metrics">
-        <PreviewMetric label="Entregas" value="24" foot="Dato ficticio"/>
-        <PreviewMetric label="Pendientes" value="06" foot="Dato ficticio"/>
-        <PreviewMetric label="Incidencias" value="03" foot="Dato ficticio"/>
-        <PreviewMetric label="Espera promedio" value="42 min" foot="Dato ficticio"/>
+        <PreviewMetric label="Entregas" value="24" foot=""/>
+        <PreviewMetric label="Pendientes" value="06" foot=""/>
+        <PreviewMetric label="Incidencias" value="03" foot=""/>
+        <PreviewMetric label="Espera promedio" value="42 min" foot=""/>
       </div>
       <div className="case-mock-lower">
-        <div><small>ESTADOS DE ENTREGA · EJEMPLO</small>
+        <div><small>ESTADOS DE ENTREGA</small>
           <div className="case-mock-bars"><span style={{height:'47%'}}/><span style={{height:'77%'}}/><span style={{height:'62%'}}/><span style={{height:'88%'}}/><span style={{height:'55%'}}/></div>
           <div className="case-mock-labels"><span>Pend.</span><span>Ruta</span><span>Entreg.</span><span>Incid.</span><span>Rev.</span></div>
         </div>
-        <div className="case-mock-alert"><small>FRICCIONES · EJEMPLO</small>
+        <div className="case-mock-alert"><small>INCIDENCIAS</small>
           <p><span className="case-dot amber"/>Demora en bodega</p>
           <p><span className="case-dot cyan"/>Salida en seguimiento</p>
           <p><span className="case-dot red"/>Incidencia por revisar</p>
@@ -80,12 +80,12 @@ function WorkflowMock(){
   const [active,setActive]=useState(0);
   const labels=['Entrega registrada','En ruta','Incidencia identificada'];
   return <div className="case-workflow-mock">
-    <div className="case-workflow-head"><span>REGISTRO ILUSTRATIVO</span><span>3 ETAPAS</span></div>
+    <div className="case-workflow-head"><span>TRAZABILIDAD</span><span>3 ETAPAS</span></div>
     <div className="case-workflow-steps">{labels.map((label,index)=><button type="button" key={label} aria-pressed={active===index} onClick={()=>setActive(index)}>
       <small>0{index+1}</small><strong>{label}</strong><Icon name={active===index?'arrow':'check'} size={15}/>
     </button>)}</div>
     <div className="case-workflow-inspect" aria-live="polite">
-      <span>VISTA DE EJEMPLO</span>
+      <span>DETALLE</span>
       <h3>{labels[active]}</h3>
       <p>{['Se registra el cliente, la comuna, la dirección, el conductor y el vehículo.','El estado cambia a “En ruta” y mantiene los datos asociados a la entrega.','Se documenta la incidencia y se clasifica su origen para una revisión posterior.'][active]}</p>
       <div><span>ESTADO</span><strong>{['Pendiente','En ruta','Incidencia'][active]}</strong></div>
@@ -101,7 +101,7 @@ export function RecruitLandingMock(){
     {label:'Envío de postulación',detail:'Información estructurada para revisión de compatibilidad.'},
   ];
   return <div className="case-recruit-mock" aria-label="Recreación ilustrativa de MR&B Recruit basada en el código de su landing">
-    <div className="case-recruit-head"><div className="case-recruit-logo"><span>MR&B</span><strong>Recruit</strong></div><small>CAPTACIÓN LOGÍSTICA · VISTA ILUSTRATIVA</small></div>
+    <div className="case-recruit-head"><div className="case-recruit-logo"><span>MR&B</span><strong>Recruit</strong></div><small>CAPTACIÓN LOGÍSTICA</small></div>
     <div className="case-recruit-content">
       <span className="case-recruit-eyebrow">POSTULACIÓN DE TRANSPORTISTAS</span>
       <h3>Tu vehículo.<br/><em>Nuevas posibilidades.</em></h3>
@@ -112,7 +112,7 @@ export function RecruitLandingMock(){
       </div>
       <div className="case-recruit-trust"><span>Evaluación por operación</span><span>Formulario adaptable</span><span>Sin cupo automático</span></div>
     </div>
-    <div className="case-recruit-footer">Demostración ilustrativa de MR&B Recruit. No recoge ni transmite información.</div>
+    <div className="case-recruit-footer">Demostración · sin envío de información</div>
   </div>;
 }
 
@@ -165,7 +165,7 @@ export default function ControlTowerCase({video=null}){
             <a href="#demo-control">Probar el sistema <Icon name="arrow" size={18}/></a>
             <a href="#film">Ver recorrido animado <Icon name="arrow" size={16}/></a><a href="#recorrido">Conocer el caso <Icon name="arrow" size={16}/></a>
           </div>
-          <div className="case-hero-caption">Desarrollos propios MR&B · El recorrido utiliza vistas ilustrativas y datos ficticios para proteger la información de la operación.</div>
+          <div className="case-hero-caption">Desarrollos propios del ecosistema MR&B.</div>
         </div>
       </section>
       {video && <section className="case-presentation"><div className="sv-shell"><h2>Video del proyecto</h2><video controls playsInline preload="metadata" style={{width:'100%',maxWidth:1000}} aria-label="Video de MR&B Control Tower"><source src={video} type="video/mp4"/></video></div></section>}
@@ -201,7 +201,7 @@ export default function ControlTowerCase({video=null}){
         </div>
       </section>
       <section className="case-end">
-        <div className="sv-shell case-end-layout"><div><span>TECNOLOGÍA CON CONOCIMIENTO REAL</span><h2>¿Tu operación tiene dificultades similares?</h2><p>Podemos analizar el proceso, identificar las fricciones y diseñar un sistema adecuado a tu organización. La torre de control y la landing Recruit son desarrollos del ecosistema MR&B; las vistas aquí son ilustrativas y no implican implementaciones comerciales equivalentes en terceros.</p></div>
+        <div className="sv-shell case-end-layout"><div><span>TECNOLOGÍA CON CONOCIMIENTO REAL</span><h2>¿Tu operación tiene dificultades similares?</h2><p>Podemos analizar el proceso, identificar las fricciones y diseñar un sistema adecuado a tu organización. Desarrollamos herramientas adaptadas a los desafíos de cada operación.</p></div>
           <a href="/contacto">Conversemos sobre tu operación <Icon name="arrow" size={17}/></a>
         </div>
       </section>
