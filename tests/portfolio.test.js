@@ -29,14 +29,14 @@ test('portfolio features interactive tours, playback controls, and real video su
  assert.match(portfolio,/control: null,/);
  assert.match(portfolio,/recruit: null,/);
  assert.match(portfolio,/ventas: null,/);
- assert.match(portfolio,/DEMO ILUSTRATIVA/);
- assert.match(portfolio,/no es una grabación real/);
+ assert.match(portfolio,/RECORRIDO INTERACTIVO/);
+ assert.match(portfolio,/demostraciones con datos de ejemplo/);
 });
 
 test('portfolio and case study contain no external code redirects or unapproved data',()=>{
  assert.doesNotMatch(portfolio,/href="https:\/\/github\.com/);
  assert.doesNotMatch(caseStudy,/href="https:\/\/github\.com/);
  assert.doesNotMatch(portfolio,/clientes satisfechos|100% cumplimiento|ventas aumentaron/i);
- assert.match(portfolio,/pendiente de revisión y autorización/);
+ assert.match(portfolio,/demostración disponible es conceptual/);
  assert.match(portfolio,/sin información privada/i);
 });
