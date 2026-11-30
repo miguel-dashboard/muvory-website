@@ -26,7 +26,7 @@ test('player reuses the product UI and does not pretend to be actual footage',()
  assert.match(film,/inert=\{true\}/);
  assert.match(film,/type="range"/);
  assert.match(film,/clearInterval/);
- assert.match(film,/no es una grabación/);
+ assert.match(film,/Demostración animada · datos de ejemplo/);
  for(const filename of ['Portfolio.jsx','ControlTowerCase.jsx']){
   const page=readFileSync(new URL('../src/'+filename,import.meta.url),'utf8');
   assert.match(page,/<ProductFilm/);
