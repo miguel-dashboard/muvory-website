@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Icon from './Icon.jsx';
 import {JourneyNext} from './SectionGuide.jsx';
 import { ServiceHeader, ServiceFooter } from './Services.jsx';
 import { sectors, getSector } from './sectors-data.js';
 import './sectors.css';
+import IndustryExperience from './IndustryExperience.jsx';
 
 export function GroundedSectorTeaser({compact=false}){
   return <div className={compact?'field-teaser field-teaser-compact':'field-teaser'}>
@@ -25,34 +26,8 @@ export function GroundedSectorTeaser({compact=false}){
 function SectorPhoto({sector,kind='hero'}){
   return <figure className={'sector-photo sector-photo-'+kind}>
     <img src={sector.photo} alt={sector.photoAlt} fetchPriority={kind==='hero'?'high':undefined} loading={kind==='hero'?'eager':'lazy'} decoding="async" referrerPolicy="no-referrer"/>
-    <figcaption><span>Imagen referencial · No representa clientes ni operaciones de MUVORY</span><a target="_blank" rel="noopener noreferrer" href={sector.photoUrl}>{sector.photoCredit}</a></figcaption>
+    <figcaption><span>Fotografía referencial</span><a target="_blank" rel="noopener noreferrer" href={sector.photoUrl}>{sector.photoCredit}</a></figcaption>
   </figure>;
-}
-
-function SectorDemo({sector}){
-  const [active,setActive]=useState(0);
-  const [resolved,setResolved]=useState(false);
-  useEffect(()=>{setActive(0);setResolved(false);},[sector.slug]);
-  const step=sector.demoItems[active];
-  return <div className="sector-demo">
-    <div className="sector-demo-top"><span>MUVORY / SISTEMA CONCEPTUAL</span><span className="sector-demo-badge">DEMO · SIN DATOS REALES</span></div>
-    <div className="sector-demo-inside">
-      <p className="sector-demo-small">FLUJO DE GESTIÓN</p>
-      <h3>{sector.demoTitle}</h3>
-      <div className="sector-demo-steps">
-        {sector.demoItems.map((item,index)=><button type="button" key={item} aria-pressed={index===active} onClick={()=>{setActive(index);setResolved(false)}}>
-          <span>0{index+1}</span><strong>{item}</strong><Icon name={index===active?'arrow':'check'} size={15}/>
-        </button>)}
-      </div>
-      <div className="sector-demo-result" aria-live="polite">
-        <div className="sector-demo-state"><span className={resolved?'done':''}/>{resolved?'Etapa revisada':'Pendiente de revisar'}</div>
-        <strong>{step}</strong>
-        <p>{resolved?'El registro de ejemplo cambió de estado. En un sistema real habría responsables, historial y permisos configurados.':'Selecciona una etapa y simula su revisión. El recorrido muestra una posibilidad de software, no una operación conectada.'}</p>
-        <button type="button" onClick={()=>setResolved(v=>!v)}>{resolved?'Marcar pendiente':'Marcar revisado'} <Icon name="check" size={16}/></button>
-      </div>
-      <p className="sector-demo-note">Demostración · datos de ejemplo</p>
-    </div>
-  </div>;
 }
 
 function SectorHub(){
@@ -158,10 +133,11 @@ function SectorDetail({sector}){
       </div></section>}
 
       <section className="sector-lab" id="sector-lab"><div className="sv-shell sector-lab-layout">
-        <div className="sector-lab-copy"><span className="sector-section-tag">CÓMO FUNCIONARÍA</span><h2>Prueba una <em>situación realista.</em></h2><p>Recorre una situación común del sector, cambia de etapa y revisa el flujo de trabajo.</p>
+        <div className="sector-lab-copy"><span className="sector-section-tag">CÓMO FUNCIONARÍA</span><h2>Prueba una <em>situación realista.</em></h2><p>Experimenta con una herramienta diseñada alrededor de las necesidades de este sector.</p>
           <ul>{sector.solutions.map(text=><li key={text}><Icon name="arrow" size={16}/>{text}</li>)}</ul>
-        </div><SectorDemo sector={sector}/></div></section>
-      <section className="sector-end"><div className="sv-shell"><span className="sector-section-tag">DIAGNÓSTICO Y DESARROLLO A MEDIDA</span><h2>Tu operación es única. <br/>La solución también debe serlo.</h2><p>{sector.disclaimer} Diseñamos cada proyecto a partir de un diagnóstico y un alcance acordado.</p><div className="sector-end-buttons"><a href="/contacto">Cuéntanos tu necesidad <Icon name="arrow" size={17}/></a><a href="/sectores">Ver otros sectores</a></div></div></section>
+        </div><IndustryExperience sector={sector}/></div></section>
+      <section className="ix-sector-links" id="otros-sectores"><div className="sv-shell"><span className="sector-section-tag">CONTINÚA EXPLORANDO</span><h2>Descubre otras áreas de trabajo.</h2><div className="ix-other-grid">{sectors.filter(item=>item.slug!==sector.slug).map(item=><a key={item.slug} href={"/sectores/"+item.slug}><Icon name={item.icon} size={25}/><span><small>{item.tag}</small><strong>{item.short}</strong></span><Icon name="arrow" size={20}/></a>)}</div></div></section>
+      <section className="sector-end"><div className="sv-shell"><span className="sector-section-tag">DIAGNÓSTICO Y DESARROLLO A MEDIDA</span><h2>Tu operación es única. <br/>La solución también debe serlo.</h2><p>{sector.slug==='juridico'?'Herramientas de organización y seguimiento, con el criterio profesional siempre al mando. ':''}Diseñamos cada proyecto a partir de un diagnóstico y un alcance acordado.</p><div className="sector-end-buttons"><a href="/contacto">Cuéntanos tu necesidad <Icon name="arrow" size={17}/></a><a href="/sectores">Ver otros sectores</a></div></div></section>
     </main><ServiceFooter/>
   </div>;
 }
