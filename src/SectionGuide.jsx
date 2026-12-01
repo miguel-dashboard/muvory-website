@@ -1,5 +1,6 @@
 import {useEffect,useState,useRef} from 'react';
 import Icon from './Icon.jsx';
+import {contactHref} from './contact-context.js';
 import {guideFor,labels} from './section-guide-data.js';
 import './section-guide.css';
 export {guideFor} from './section-guide-data.js';
@@ -19,7 +20,7 @@ export default function SectionGuide(){
  if(!config)return null;
  return <div ref={rail} className="mv-guide" data-theme={config.theme}><div className="sv-shell mv-guide-inner">
  <div className="mv-guide-location"><nav className="mv-crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a><span>/</span><a href={'/'+config.area} aria-current={!config.detail?'page':undefined}>{labels[config.area]}</a>{config.detail&&<><span>/</span><strong aria-current="page">{labels[config.detail]||config.detail}</strong></>}</nav><span className="mv-guide-count">ETAPA {active+1} DE {config.steps.length}</span></div>
- <nav className="mv-guide-steps" aria-label="Guía de esta página">{config.steps.map(([href,label],i)=><a key={href} href={href} aria-current={active===i?'location':undefined}><small>{String(i+1).padStart(2,'0')}</small>{label}</a>)}<a className="mv-guide-contact" href="/contacto">Conversemos <Icon name="arrow" size={14}/></a></nav>
+ <nav className="mv-guide-steps" aria-label="Guía de esta página">{config.steps.map(([href,label],i)=><a key={href} href={href} aria-current={active===i?'location':undefined}><small>{String(i+1).padStart(2,'0')}</small>{label}</a>)}<a className="mv-guide-contact" href={contactHref(window.location.pathname)}>Conversemos <Icon name="arrow" size={14}/></a></nav>
  </div><div className="mv-guide-progress" aria-hidden="true"><span style={{width:((active+1)/config.steps.length*100)+'%'}}/></div></div>;
 }
 
