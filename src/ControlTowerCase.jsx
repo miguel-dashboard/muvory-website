@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
+import {contactHref} from './contact-context.js';
 import { ControlLab } from './ProductLab.jsx';
 import ProductFilm from './ProductFilm.jsx';
 import {JourneyNext} from './SectionGuide.jsx';
@@ -204,7 +205,7 @@ export default function ControlTowerCase({video=null}){
       <section className="pf-related"><div className="sv-shell"><div className="pf-related-head"><span>CONTINÚA EXPLORANDO</span><h2>Conoce el resto de nuestro trabajo.</h2></div><div className="mv-related-links"><a href="/portafolio/recruit"><small>CAPTACIÓN DIGITAL</small><strong>MR&B Recruit</strong><Icon name="arrow" size={22}/></a><a href="/portafolio/ventas"><small>GESTIÓN COMERCIAL</small><strong>Sistema de ventas y notas</strong><Icon name="arrow" size={22}/></a></div></div></section>
       <section className="case-end">
         <div className="sv-shell case-end-layout"><div><span>TECNOLOGÍA CON CONOCIMIENTO REAL</span><h2>¿Tu operación tiene dificultades similares?</h2><p>Podemos analizar el proceso, identificar las fricciones y diseñar un sistema adecuado a tu organización. Desarrollamos herramientas adaptadas a los desafíos de cada operación.</p></div>
-          <a href="/contacto">Conversemos sobre tu operación <Icon name="arrow" size={17}/></a>
+          <a href={contactHref("/portafolio/control-tower")}>Conversemos sobre tu operación <Icon name="arrow" size={17}/></a>
         </div>
       </section>
     </main><ServiceFooter/>
