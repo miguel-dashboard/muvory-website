@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
+import {contactHref} from './contact-context.js';
 import { ProductPreview, ProductLab } from './ProductLab.jsx';
 import ProductFilm from './ProductFilm.jsx';
 import {JourneyNext} from './SectionGuide.jsx';
@@ -171,7 +172,7 @@ function ProjectDetail({project}){
          <span>{project.number} / {project.label}</span>
          <h1>{project.headline}</h1>
          <p>{project.description}</p>
-         <div className="pf-detail-actions"><a href="#demostracion" onClick={()=>setMode('lab')}>Probar sistema <Icon name="arrow" size={17}/></a><a href="#film" onClick={()=>setMode('tour')}>Ver recorrido <Icon name="arrow" size={17}/></a><a href="/contacto">Hablemos de tu proyecto <Icon name="arrow" size={17}/></a></div>
+         <div className="pf-detail-actions"><a href="#demostracion" onClick={()=>setMode('lab')}>Probar sistema <Icon name="arrow" size={17}/></a><a href="#film" onClick={()=>setMode('tour')}>Ver recorrido <Icon name="arrow" size={17}/></a><a href={contactHref(project.href)}>Hablemos de tu proyecto <Icon name="arrow" size={17}/></a></div>
        </div><div className="pf-detail-art"><ProductPreview type={project.type}/></div></div>
      </div></section>
      <section className="pf-detail-story" id="historia"><div className="sv-shell pf-story-grid">
@@ -192,7 +193,7 @@ function ProjectDetail({project}){
        <JourneyNext href="#otros-proyectos" label="Descubre más proyectos" backHref="#historia" backLabel="El desafío"/>
      </div></section>
      <section className="pf-related" id="otros-proyectos"><div className="sv-shell"><div className="pf-related-head"><span>CONTINÚA EXPLORANDO</span><h2>Más formas de transformar tu negocio.</h2><a href="/portafolio">Todos los proyectos <Icon name="arrow" size={17}/></a></div><div className="pf-project-grid">{projects.filter(item=>item.slug!==project.slug).map(item=><ProjectCard key={item.slug} project={item}/>)}</div></div></section>
-     <section className="pf-end-cta"><div className="sv-shell"><div><span>DESARROLLOS A MEDIDA</span><h2>Podemos estudiar tu proceso y construir una herramienta propia.</h2></div><a href="/contacto">Solicitar conversación <Icon name="arrow" size={17}/></a></div></section>
+     <section className="pf-end-cta"><div className="sv-shell"><div><span>DESARROLLOS A MEDIDA</span><h2>Podemos estudiar tu proceso y construir una herramienta propia.</h2></div><a href={contactHref(project.href)}>Solicitar conversación <Icon name="arrow" size={17}/></a></div></section>
    </main><ServiceFooter/>
  </div>;
 }
