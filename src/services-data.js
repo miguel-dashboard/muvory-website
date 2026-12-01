@@ -87,7 +87,7 @@ export const services = [
       {title:'Diseñamos la experiencia',body:'Creamos las pantallas y el contenido necesario antes de desarrollar.'},
       {title:'Construimos y verificamos',body:'Probamos rendimiento, uso en móvil y navegación antes de publicar.'},
     ],
-    demo:'software',
+    demo:'plataformas',
   },
 ];
 export function getService(slug){return services.find(service=>service.slug===slug)||null;}

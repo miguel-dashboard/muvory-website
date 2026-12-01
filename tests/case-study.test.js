@@ -13,8 +13,8 @@ test('presentation has five navigable chapters and clearly simulated visual data
  for (const chapter of ['problema','dashboard','trazabilidad','captacion','valor']) assert.match(jsx,new RegExp("id:'"+chapter+"'"));
  assert.match(jsx,/controlTowerChapters\.map/);
  assert.match(jsx,/setSlide/);
- assert.match(jsx,/Dato ficticio/);
- assert.match(jsx,/vistas ilustrativas/i);
+ assert.match(jsx,/Visualización de ejemplo/);
+ assert.match(jsx,/Desarrollos propios del ecosistema MR&B/);
  assert.match(jsx,/MVP/);
 });
 test('case study stays inside MUVORY and avoids fake customer testimonials',()=>{
@@ -25,7 +25,7 @@ test('case study stays inside MUVORY and avoids fake customer testimonials',()=>
 });
 test('MR&B Recruit landing is presented as a controlled interactive illustration',()=>{
  assert.match(jsx,/function RecruitLandingMock/);
- assert.match(jsx,/No recoge ni transmite información/);
+ assert.match(jsx,/sin envío de información/);
  assert.match(jsx,/Landing Recruit/);
  assert.doesNotMatch(jsx,/href="https:\/\/github\.com/);
 });

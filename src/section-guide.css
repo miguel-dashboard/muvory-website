@@ -1,0 +1,60 @@
+.mv-guide{--guide:#77d9dc;--guide-tint:#112b36;background:#0c202a;color:#dae9ed;border-bottom:1px solid #ffffff16}
+.mv-guide[data-theme=blue]{--guide:#91c6ff;--guide-tint:#142d46}
+.mv-guide[data-theme=green]{--guide:#96e6b5;--guide-tint:#173a2d}
+.mv-guide[data-theme=amber]{--guide:#f3c88d;--guide-tint:#3c2e20}
+.mv-guide[data-theme=violet]{--guide:#c6b8ff;--guide-tint:#2b2845}
+.mv-guide-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.mv-crumbs,.mv-guide-steps{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap;font-size:.76rem}
+.mv-crumbs a{color:#b5cbd1}.mv-crumbs strong{color:var(--guide);font-weight:650}
+.mv-guide-steps a{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;padding:7px 9px;border-radius:6px;white-space:nowrap;color:#c4d7db}
+.mv-guide-steps a small{font-size:.61rem;color:var(--guide)}
+.mv-guide-steps a[aria-current=location]{background:var(--guide-tint);border-color:var(--guide);color:#fff}
+.mv-guide-steps .mv-guide-contact{color:var(--guide);font-weight:700}
+.mv-guide a:focus-visible{outline:2px solid var(--guide);outline-offset:2px}
+.sv-site:has(.mv-guide[data-theme=violet]) :is(.sv-detail-hero){background:radial-gradient(ellipse at 82% 20%,#3b335c,#121a2e 64%,#0a1724)}
+.sv-site:has(.mv-guide[data-theme=green]) :is(.sv-detail-hero,.pf-detail-hero){background:radial-gradient(ellipse at 82% 20%,#23543e,#102a25 64%,#0a1d21)}
+.sv-site:has(.mv-guide[data-theme=amber]) :is(.pf-detail-hero){background:radial-gradient(ellipse at 82% 20%,#62452b,#30261e 65%,#171b21)}
+.sv-site:has(.mv-guide[data-theme=blue]) :is(.case-hero,.pf-hero,.sv-detail-hero){background:radial-gradient(ellipse at 82% 20%,#25486a,#14283e 65%,#081723)}
+@media(max-width:950px){.mv-guide-inner{align-items:flex-start;flex-direction:column}.mv-guide-steps{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}}
+@media(max-width:600px){.mv-guide-inner{padding-block:10px}.mv-guide-steps a{min-height:40px}.mv-crumbs{font-size:.7rem}}
+
+.sv-site:has(.mv-guide[data-theme=violet]) .sector-detail-hero{background:linear-gradient(130deg,#f1edf9,#e1dcf4)}
+.sv-site:has(.mv-guide[data-theme=amber]) .sector-detail-hero{background:linear-gradient(130deg,#fff6e8,#f3e1c9)}
+.home-project-note{font-size:.73rem;color:#526e74;margin:14px 0 0}
+@media(min-width:1100px){.mv-guide{position:sticky;top:76px;z-index:70}.sv-site:has(.mv-guide) main :is(section[id]){scroll-margin-top:155px}}
+
+/* Guided interior pages; the approved home and hero artwork remain unchanged. */
+.mv-guide-location{display:grid;gap:7px;flex-shrink:0}
+.mv-guide-count{font-size:.62rem;font-weight:700;letter-spacing:.13em;color:var(--guide)}
+.mv-guide-progress{height:2px;background:#ffffff0f}
+.mv-guide-progress>span{display:block;height:100%;background:var(--guide);transition:width .24s ease}
+.mv-guide-steps a{min-height:36px}
+.mv-guide-steps a:hover{background:var(--guide-tint)}
+.sv-site:has(.mv-guide){--journey:#087d80;--journey-light:#eaf6f5;--journey-ink:#14383e}
+.sv-site:has(.mv-guide[data-theme=blue]){--journey:#2866a0;--journey-light:#eaf1fa;--journey-ink:#1b3655}
+.sv-site:has(.mv-guide[data-theme=green]){--journey:#20754c;--journey-light:#e8f4ec;--journey-ink:#163c2b}
+.sv-site:has(.mv-guide[data-theme=amber]){--journey:#986026;--journey-light:#fbf1e3;--journey-ink:#54381c}
+.sv-site:has(.mv-guide[data-theme=violet]){--journey:#6650a1;--journey-light:#f1edf9;--journey-ink:#392b60}
+.mv-journey-next{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;margin-top:30px;border-top:1px solid color-mix(in srgb,var(--journey,#087d80),transparent 65%)}
+.mv-journey-next a{font-size:.84rem}
+.mv-journey-back{color:inherit;opacity:.85}
+.mv-journey-forward{display:flex;align-items:center;justify-content:space-between;gap:26px;background:var(--journey-light,#eaf6f5);border:1px solid color-mix(in srgb,var(--journey,#087d80),white 70%);color:var(--journey-ink,#14383e);padding:15px 20px;border-radius:9px;min-width:min(100%,290px);transition:transform .18s,border-color .18s}
+.mv-journey-forward small{display:block;font-size:.59rem;font-weight:700;letter-spacing:.1em;color:var(--journey,#087d80);margin-bottom:5px}
+.mv-journey-forward strong{display:block;font-size:1rem;line-height:1.4}
+.mv-journey-forward>svg{flex-shrink:0;color:var(--journey,#087d80)}
+.mv-journey-forward:hover{transform:translateY(-2px);border-color:var(--journey)}
+.mv-journey-next a:focus-visible,.mv-related-links a:focus-visible{outline:3px solid var(--journey);outline-offset:3px}
+.pf-related{padding:clamp(35px,5vw,75px) 0;background:var(--journey-light,#edf4f3);color:var(--journey-ink,#18343f)}
+.pf-related-head{position:relative;margin-bottom:24px}
+.pf-related-head>span{font-size:.7rem;font-weight:750;letter-spacing:.1em;color:var(--journey,#087d80)}
+.pf-related-head h2{font-size:clamp(1.55rem,2.6vw,2.6rem);line-height:1.22;letter-spacing:-.03em;margin:9px 0 14px}
+.pf-related-head>a{display:inline-flex;align-items:center;gap:8px;color:var(--journey,#087d80);font-weight:700;font-size:.82rem}
+.pf-page .pf-related .pf-project-grid,.mv-related-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mv-related-links>a{display:grid;grid-template-columns:1fr auto;gap:8px 15px;padding:23px;border-radius:12px;border:1px solid #b6cedc;background:white;color:#193e55}
+.mv-related-links small{grid-column:1/-1;font-size:.68rem;color:#3a7090;letter-spacing:.09em}
+.mv-related-links strong{font-size:clamp(1.15rem,2vw,1.5rem)}
+.mv-related-links a:hover{border-color:#397fb0}
+@media(min-width:1100px){.sv-site:has(.mv-guide) main,.sv-site:has(.mv-guide) main :is(section[id],#film){scroll-margin-top:175px}}
+@media(max-width:950px){.mv-guide-location{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}.mv-guide-count{white-space:nowrap}}
+@media(max-width:650px){.mv-journey-next{flex-direction:column;align-items:stretch;gap:12px;margin-top:18px;padding-block:16px}.mv-journey-forward{width:100%}.pf-page .pf-related .pf-project-grid,.mv-related-links{grid-template-columns:1fr}.mv-guide-count{font-size:.55rem}.mv-guide-steps{scrollbar-width:thin}}
+@media(prefers-reduced-motion:reduce){.mv-guide-progress>span,.mv-journey-forward{transition:none}.mv-journey-forward:hover{transform:none}}
