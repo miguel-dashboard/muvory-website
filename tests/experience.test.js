@@ -67,7 +67,7 @@ test('Experience reuses service interfaces, includes project links and preserves
  assert.match(jsx,/aria-pressed=\{focused\}/);
  assert.match(jsx,/onTouchEnd/);
  assert.match(jsx,/ArrowRight/);
- assert.match(jsx,/href="\/contacto"/);
+ assert.match(jsx,/contactHref\("\/experience",slide\.id\)/);
  assert.match(css,/repeat\(5,minmax\(0,1fr\)\)/);
  assert.match(css,/prefers-reduced-motion/);
 });
