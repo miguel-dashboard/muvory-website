@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Icon from './Icon.jsx';
+import {contactHref} from './contact-context.js';
 import {JourneyNext} from './SectionGuide.jsx';
 import { ServiceHeader, ServiceFooter } from './Services.jsx';
 import { sectors, getSector } from './sectors-data.js';
@@ -75,7 +76,7 @@ function SectorOffer({sector}){
       <div className="sector-offer-bottom">
         <div><span>PRIMERA IMPLEMENTACIÓN POSIBLE</span><p>{offer.pilot}</p></div>
         <div><span>INDICADORES A OBSERVAR</span><p>{offer.measure}</p></div>
-        <a href="/contacto">Solicitar una propuesta <Icon name="arrow" size={18}/></a>
+        <a href={contactHref("/sectores/"+sector.slug)}>Solicitar una propuesta <Icon name="arrow" size={18}/></a>
       </div>
     </div>
   </section>;
