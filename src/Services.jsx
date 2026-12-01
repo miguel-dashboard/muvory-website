@@ -4,6 +4,7 @@ import SectionGuide, {JourneyNext} from './SectionGuide.jsx';
 import Icon from './Icon.jsx';
 import { services, getService } from './services-data.js';
 import ServiceVisual, { StudioPreview } from './ServiceVisual.jsx';
+import ServiceExperience from './ServiceExperience.jsx';
 import './services.css';
 import './services-premium.css';
 
@@ -40,36 +41,6 @@ function ServiceCard({service}){
   </article>;
 }
 
-function InteractivePreview({service}){
-  const [step,setStep]=useState(0);
-  useEffect(()=>{setStep(0);},[service.slug]);
-  const colors=['#86e5dc','#65d1e1','#a7c3f4'];
-  return <div className="sv-preview">
-    <div className="sv-preview-top"><span className="sv-preview-lights" aria-hidden="true"><i/><i/><i/></span><span>{service.name} / Laboratorio</span><span>RECORRIDO</span></div>
-    <div className="sv-preview-inside">
-      <div className="sv-preview-head"><span>FLUJO DE TRABAJO</span><strong>{service.walkthrough[step].title}</strong><p>{service.walkthrough[step].body}</p></div>
-      <div className={'sv-preview-visual sv-preview-'+service.slug}>
-        {service.slug==='inteligencia-artificial' ? <div className="sv-preview-ai"><img src="/muvory-ai-assistant.avif" alt="Robot ilustrativo de inteligencia artificial de MUVORY" width="260" height="208" loading="lazy"/><div className="sv-preview-ai-text"><small>ASISTENTE · DEMOSTRACIÓN</small><strong>{step===0?'Definimos un caso de uso':step===1?'Establecemos fuentes y límites':'Evaluamos respuestas'}</strong><span>La IA ayuda a organizar la información; una persona valida el resultado.</span></div></div> :
-        service.slug==='datos' ? <div className="sv-preview-chart">
-          {[38,55,43,71,59,86].map((height,i)=><div key={i}><span style={{height:(Math.max(8,height-(step===0?12:step===1?5:0)))+'%'}}/><small>{String(i+1).padStart(2,'0')}</small></div>)}
-        </div> :
-        service.slug==='plataformas' ? <div className="sv-preview-web"><div className="sv-preview-browser"><span className="sv-web-toolbar"><i/><i/><i/></span><div className="sv-web-hero"><span>Tu nueva experiencia</span><strong>Diseñada para avanzar.</strong><small>Interactiva. Clara. Adaptable.</small></div><div className="sv-web-columns"><i/><i/><i/></div></div></div> :
-        service.slug==='automatizacion' ? <div className="sv-preview-process">
-          {['Solicitud','Validación','Registro'].map((name,i)=><div key={name} className={i<=step?'sv-process-active':''}><span>{i<step?<Icon name="check" size={16}/>:i+1}</span><strong>{name}</strong></div>)}
-        </div> :
-        <div className="sv-preview-software"><div className="sv-preview-sidebar"><span/><span/><span/><span/></div><div className="sv-preview-records">
-          <strong>Panel de gestión</strong>
-          {['Solicitud registrada','Tarea asignada','Seguimiento actualizado'].map((row,i)=><div className={i===step?'sv-record-active':''} key={row}><span><Icon name="layers" size={16}/>{row}</span><small>{i<=step?'Activo':'Pendiente'}</small></div>)}
-        </div></div>}
-      </div>
-      <div className="sv-preview-controls">
-        <div className="sv-preview-progress">{service.walkthrough.map((part,index)=><button type="button" key={part.title} aria-label={'Mostrar etapa '+(index+1)} aria-pressed={step===index} onClick={()=>setStep(index)}><span style={{background:step===index?colors[index]:undefined}}/></button>)}</div>
-        <button type="button" onClick={()=>setStep((step+1)%service.walkthrough.length)}>{step===2?'Reiniciar':'Siguiente etapa'} <Icon name="arrow" size={16}/></button>
-      </div>
-      <p className="sv-preview-disclaimer">Demostración · datos de ejemplo</p>
-    </div>
-  </div>;
-}
 function ServicesHome(){
   useEffect(()=>{document.title='Servicios tecnológicos a medida | MUVORY Technologies';},[]);
   return <div className="sv-site">
@@ -112,11 +83,11 @@ function ServiceDetail({service}){
         <div><span className="sv-kicker">NUESTRO ENFOQUE</span><h2>Una solución con dirección.</h2><p>{service.approach}</p></div><JourneyNext href="#laboratorio" label="Descubre cómo funciona" backHref="#sv-content" backLabel="Volver a la solución"/>
       </div></section>
       <section id="laboratorio" className="sv-lab"><div className="sv-shell">
-        <div className="sv-section-heading"><div><span className="sv-kicker">RECORRIDO INTERACTIVO</span><h2>Explora <em>cómo podría funcionar.</em></h2></div><p>Selecciona cada etapa para descubrir cómo diseñamos una solución.</p></div>
-        <div className="sv-lab-grid"><div className="sv-lab-description"><h3>{service.name}</h3><p>De la idea a la implementación: descubre el tipo de decisiones que podríamos tomar para construir tu solución.</p>
+        <div className="sv-section-heading"><div><span className="sv-kicker">RECORRIDO INTERACTIVO</span><h2>Explora <em>cómo funciona.</em></h2></div><p>Interactúa con una experiencia diseñada para esta especialidad.</p></div>
+        <div className="sv-lab-grid"><div className="sv-lab-description"><h3>{service.name}</h3><p>Descubre qué puede aportar esta tecnología al trabajo de tu equipo.</p>
           <div className="sv-feature-list">{service.features.map((feature,index)=><div key={feature}><span>0{index+1}</span><strong>{feature}</strong><Icon name="check" size={18}/></div>)}</div>
           <a className="sv-secondary" href={'/experience#'+service.demo}>Explorar MUVORY Experience <Icon name="arrow" size={17}/></a>
-        </div><InteractivePreview service={service}/></div><JourneyNext href="#siguiente" label="Explora otras soluciones" backHref="#enfoque" backLabel="Nuestro enfoque"/>
+        </div><ServiceExperience service={service}/></div><div className="sv-method-strip" aria-label="Nuestro proceso de desarrollo">{service.walkthrough.map((part,index)=><div key={part.title}><small>0{index+1} / METODOLOGÍA</small><strong>{part.title}</strong><p>{part.body}</p></div>)}</div><JourneyNext href="#siguiente" label="Explora otras soluciones" backHref="#enfoque" backLabel="Nuestro enfoque"/>
       </div></section>
       <section className="sv-next-services" id="siguiente"><div className="sv-shell"><span className="sv-kicker">CONTINÚA EXPLORANDO</span><h2>Otras posibilidades para tu proyecto.</h2><div>{services.filter(item=>item.slug!==service.slug).slice(0,3).map(item=><a href={'/servicios/'+item.slug} key={item.slug}><Icon name={item.icon} size={20}/><span>{item.name}</span><Icon name="arrowUp" size={16}/></a>)}</div></div></section>
       <section className="sv-final-cta"><div className="sv-shell"><span className="sv-kicker">DESARROLLO A MEDIDA</span><h2>Conversemos sobre lo que necesitas resolver.</h2><p>Cuéntanos qué necesitas. Revisaremos el contexto, el alcance y una posible ruta de trabajo.</p><a className="sv-primary" href="/contacto">Conversar con MUVORY <Icon name="arrow" size={17}/></a></div></section>
