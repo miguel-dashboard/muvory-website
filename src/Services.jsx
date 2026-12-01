@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Brand from './Brand.jsx';
 import SectionGuide, {JourneyNext} from './SectionGuide.jsx';
 import Icon from './Icon.jsx';
+import {contactHref} from './contact-context.js';
 import { services, getService } from './services-data.js';
 import ServiceVisual, { StudioPreview } from './ServiceVisual.jsx';
 import ServiceExperience from './ServiceExperience.jsx';
@@ -10,10 +11,12 @@ import './services-premium.css';
 
 export function ServiceHeader(){
   const [open,setOpen] = useState(false);
-  return <><header className="sv-header">
+  const menuToggle=useRef(null);
+  const contact=contactHref(window.location.pathname);
+  return <><header className="sv-header" onKeyDown={event=>{if(event.key==='Escape'&&open){setOpen(false);menuToggle.current?.focus();}}}>
     <div className="sv-shell sv-header-inner">
       <Brand href="/"/>
-      <button type="button" className="sv-menu-toggle" aria-expanded={open} aria-controls="sv-main-nav" onClick={()=>setOpen(value=>!value)}><Icon name={open?'close':'menu'} size={21}/><span>Menú</span></button>
+      <button type="button" ref={menuToggle} className="sv-menu-toggle" aria-expanded={open} aria-controls="sv-main-nav" onClick={()=>setOpen(value=>!value)}><Icon name={open?'close':'menu'} size={21}/><span>Menú</span></button>
       <nav id="sv-main-nav" className={open?'sv-nav sv-nav-open':'sv-nav'} aria-label="Navegación de servicios">
         <a href="/" onClick={()=>setOpen(false)}>Inicio</a>
         <a href="/servicios" onClick={()=>setOpen(false)}>Servicios</a>
@@ -22,8 +25,9 @@ export function ServiceHeader(){
         <a href="/experience" onClick={()=>setOpen(false)}>Experiencia</a>
         <a href="/inteligencia-artificial" onClick={()=>setOpen(false)}>Inteligencia artificial</a>
         <a href="/nosotros" onClick={()=>setOpen(false)}>Nosotros</a>
+        <a className="sv-mobile-contact" href={contact} onClick={()=>setOpen(false)}>Hablemos de tu proyecto</a>
       </nav>
-      <a className="sv-header-cta" href="/contacto">Hablemos <Icon name="arrowUp" size={16}/></a>
+      <a className="sv-header-cta" href={contact}>Hablemos <Icon name="arrowUp" size={16}/></a>
     </div>
   </header><SectionGuide/></>;
 }
@@ -74,7 +78,7 @@ function ServiceDetail({service}){
       <section className="sv-hero sv-detail-hero"><div className="sv-shell">
         <a className="sv-back" href="/servicios"><Icon name="arrow" size={17}/> Todos los servicios</a>
         <div className="sv-detail-hero-grid">
-          <div><span className="sv-kicker">{service.index} / {service.eyebrow}</span><h1>{service.title}</h1><p>{service.lead}</p><div className="sv-hero-actions"><a href="/contacto" className="sv-primary">Cuéntanos tu proyecto <Icon name="arrow" size={18}/></a><a href="#laboratorio" className="sv-secondary">Ver ejemplo <Icon name="arrow" size={17}/></a></div></div>
+          <div><span className="sv-kicker">{service.index} / {service.eyebrow}</span><h1>{service.title}</h1><p>{service.lead}</p><div className="sv-hero-actions"><a href={contactHref("/servicios/"+service.slug)} className="sv-primary">Cuéntanos tu proyecto <Icon name="arrow" size={18}/></a><a href="#laboratorio" className="sv-secondary">Ver ejemplo <Icon name="arrow" size={17}/></a></div></div>
           <div className="sv-detail-art"><ServiceVisual service={service}/></div>
         </div>
       </div></section>
@@ -90,7 +94,7 @@ function ServiceDetail({service}){
         </div><ServiceExperience service={service}/></div><div className="sv-method-strip" aria-label="Nuestro proceso de desarrollo">{service.walkthrough.map((part,index)=><div key={part.title}><small>0{index+1} / METODOLOGÍA</small><strong>{part.title}</strong><p>{part.body}</p></div>)}</div><JourneyNext href="#siguiente" label="Explora otras soluciones" backHref="#enfoque" backLabel="Nuestro enfoque"/>
       </div></section>
       <section className="sv-next-services" id="siguiente"><div className="sv-shell"><span className="sv-kicker">CONTINÚA EXPLORANDO</span><h2>Otras posibilidades para tu proyecto.</h2><div>{services.filter(item=>item.slug!==service.slug).slice(0,3).map(item=><a href={'/servicios/'+item.slug} key={item.slug}><Icon name={item.icon} size={20}/><span>{item.name}</span><Icon name="arrowUp" size={16}/></a>)}</div></div></section>
-      <section className="sv-final-cta"><div className="sv-shell"><span className="sv-kicker">DESARROLLO A MEDIDA</span><h2>Conversemos sobre lo que necesitas resolver.</h2><p>Cuéntanos qué necesitas. Revisaremos el contexto, el alcance y una posible ruta de trabajo.</p><a className="sv-primary" href="/contacto">Conversar con MUVORY <Icon name="arrow" size={17}/></a></div></section>
+      <section className="sv-final-cta"><div className="sv-shell"><span className="sv-kicker">DESARROLLO A MEDIDA</span><h2>Conversemos sobre lo que necesitas resolver.</h2><p>Cuéntanos qué necesitas. Revisaremos el contexto, el alcance y una posible ruta de trabajo.</p><a className="sv-primary" href={contactHref("/servicios/"+service.slug)}>Conversar con MUVORY <Icon name="arrow" size={17}/></a></div></section>
     </main>
     <ServiceFooter/>
   </div>;
