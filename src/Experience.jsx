@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import Brand from './Brand.jsx';
 import Icon from './Icon.jsx';
+import {contactHref} from './contact-context.js';
 import ServiceExperience from './ServiceExperience.jsx';
 import {getService} from './services-data.js';
 import {ProductPreview} from './ProductLab.jsx';
@@ -74,7 +75,7 @@ export default function Experience(){
     </div>
    </div>
    <section id="xp-projects" className="xr-projects"><div className="xr-section-head"><div><span className="xp-overline">MUVORY / PORTAFOLIO</span><h2>De la tecnología <em>al negocio real.</em></h2><p>Conoce los desarrollos, recorre sus interfaces y descubre cómo aplicamos estas especialidades.</p></div><a href="/portafolio">Todo el portafolio <Icon name="arrow" size={17}/></a></div><div className="xr-project-grid">{projects.map(project=><article key={project.slug} className={'xr-project xr-project-'+project.type}><a href={project.href} className="xr-project-art" aria-label={'Explorar '+project.name}><ProductPreview type={project.type}/></a><div className="xr-project-copy"><small>{project.category}</small><h3>{project.name}</h3><p>{project.description}</p><div><a href={project.href}>Probar sistema <Icon name="arrow" size={15}/></a><a href={project.href+'#film'}>Ver recorrido ▶</a></div></div></article>)}</div></section>
-   <div className="xp-outro"><div><span className="xp-overline">CONSTRUYAMOS ALGO JUNTOS</span><strong>¿Cómo podría verse tu solución?</strong></div><a href="/contacto">Cuéntanos qué necesitas <Icon name="arrow" size={18}/></a></div>
+   <div className="xp-outro"><div><span className="xp-overline">CONSTRUYAMOS ALGO JUNTOS</span><strong>¿Cómo podría verse tu solución?</strong></div><a href={contactHref("/experience",slide.id)}>Cuéntanos qué necesitas <Icon name="arrow" size={18}/></a></div>
   </div></main>
   <nav className="xp-mobile-dock" aria-label="Navegación móvil del recorrido">{experienceSlides.map((item,index)=><button key={item.id} type="button" onClick={()=>goTo(index)} aria-current={current===index?'step':undefined}><Icon name={item.icon} size={21}/><span>{item.id==='plataformas'?'Web':item.label}</span></button>)}</nav>
   <footer className="xp-footer"><div className="xp-shell"><span>© {new Date().getFullYear()} MUVORY Technologies.</span><a href="/contacto">contacto@muvory.cl</a></div></footer>
