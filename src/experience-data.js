@@ -51,6 +51,18 @@ export const experienceSlides = Object.freeze([
     scene: 'Panel de indicadores',
     takeaway: 'Una buena visualización muestra lo que importa, no solo gráficos bonitos.',
   },
+  {
+    id: 'plataformas',
+    number: '05',
+    label: 'Web y plataformas',
+    icon: 'globe',
+    kicker: 'EXPERIENCIAS DIGITALES',
+    heading: 'Una experiencia diseñada para conectar.',
+    description: 'Explora una plataforma adaptable a computador y celular, con un recorrido claro desde la primera visita hasta el contacto.',
+    benefits: ['Navegación intuitiva', 'Diseño adaptable', 'Accesos y llamadas a la acción'],
+    scene: 'Explorador web',
+    takeaway: 'Cada pantalla debe ayudar al visitante a completar una tarea, sin perderse en el camino.',
+  },
 ]);
 
 export const softwareRecords = Object.freeze([
